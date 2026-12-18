@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    background-color: #0B1120;
+    color: #F8FAFC;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* Custom sleek scrollbars */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.25);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(249, 115, 22, 0.55);
+  }
+}
+
+@layer components {
+  .fox-glass {
+    @apply bg-[#151F30]/85 backdrop-blur-xl border border-[#2A374C]/70;
+  }
+
+  .fox-card {
+    @apply bg-[#1E293B] border border-[#2A374C] rounded-2xl shadow-fox-card;
+  }
+
+  .fox-input {
+    @apply w-full rounded-xl bg-[#0B1120]/90 border border-[#2A374C] px-4 py-2.5 text-sm text-[#F8FAFC] placeholder-[#94A3B8] transition-all duration-200 focus:outline-none focus:border-[#F97316] focus:ring-2 focus:ring-[#F97316]/25 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .fox-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-[#F97316] px-4 py-2.5 text-sm font-semibold text-white shadow-fox-glow transition-all duration-200 hover:bg-[#EA580C] active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none;
+  }
+
+  .fox-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-[#1E293B] border border-[#2A374C] px-4 py-2.5 text-sm font-medium text-[#F8FAFC] transition-all duration-200 hover:bg-[#273549] hover:border-[#3A4B66] active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .fox-btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-[#94A3B8] transition-all duration-200 hover:bg-[#1E293B] hover:text-[#F8FAFC] active:scale-[0.98];
+  }
+}
