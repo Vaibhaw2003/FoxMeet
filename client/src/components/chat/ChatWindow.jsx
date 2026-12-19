@@ -29,6 +29,7 @@ import { Spinner } from '@/components/common/Feedback';
 import { getConversationMeta } from './ConversationList';
 import MessageBubble from './MessageBubble';
 import EmojiPicker from './EmojiPicker';
+import UserProfileModal from '@/components/profile/UserProfileModal';
 
 export function ChatWindow({ conversation, onBackMobile }) {
   const currentUser = useAuthStore((s) => s.user);
@@ -62,6 +63,7 @@ export function ChatWindow({ conversation, onBackMobile }) {
   const [searchQuery, setSearchQuery] = useState('');
   const [searchResults, setSearchResults] = useState(null);
   const [previewImageUrl, setPreviewImageUrl] = useState('');
+  const [profileModalOpen, setProfileModalOpen] = useState(false);
 
   const debouncedSearch = useDebounce(searchQuery, 350);
   const messagesEndRef = useRef(null);
@@ -284,27 +286,36 @@ export function ChatWindow({ conversation, onBackMobile }) {
               <ArrowLeft className="h-5 w-5" />
             </button>
           )}
-          <Avatar
-            src={meta.avatar}
-            name={meta.name}
-            size="md"
-            isGroup={meta.isGroup}
-            online={meta.isGroup ? undefined : meta.isOnline}
-          />
-          <div className="min-w-0">
-            <h3 className="truncate text-sm font-bold text-[#F8FAFC]">{meta.name}</h3>
-            <p className="truncate text-xs text-[#94A3B8]">
-              {activeTyping.length > 0 ? (
-                <span className="text-[#22C55E] font-medium">typing...</span>
-              ) : meta.isGroup ? (
-                `${conversation.participants?.length || 0} members`
-              ) : meta.isOnline ? (
-                'Online'
-              ) : (
-                'Offline'
-              )}
-            </p>
-          </div>
+          <button
+            type="button"
+            disabled={meta.isGroup}
+            onClick={() => !meta.isGroup && meta.peer && setProfileModalOpen(true)}
+            className={`flex items-center gap-3 min-w-0 text-left ${
+              !meta.isGroup ? 'hover:opacity-90 cursor-pointer' : 'cursor-default'
+            }`}
+          >
+            <Avatar
+              src={meta.avatar}
+              name={meta.name}
+              size="md"
+              isGroup={meta.isGroup}
+              online={meta.isGroup ? undefined : meta.isOnline}
+            />
+            <div className="min-w-0">
+              <h3 className="truncate text-sm font-bold text-[#F8FAFC]">{meta.name}</h3>
+              <p className="truncate text-xs text-[#94A3B8]">
+                {activeTyping.length > 0 ? (
+                  <span className="text-[#22C55E] font-medium">typing...</span>
+                ) : meta.isGroup ? (
+                  `${conversation.participants?.length || 0} members`
+                ) : meta.isOnline ? (
+                  'Online'
+                ) : (
+                  'Offline'
+                )}
+              </p>
+            </div>
+          </button>
         </div>
 
         <div className="flex items-center gap-1.5">
@@ -547,6 +558,18 @@ export function ChatWindow({ conversation, onBackMobile }) {
           />
         )}
       </Modal>
+
+      <UserProfileModal
+        user={meta.peer}
+        isOpen={profileModalOpen}
+        onClose={() => setProfileModalOpen(false)}
+        isOnline={meta.isOnline}
+        onStartChat={() => setProfileModalOpen(false)}
+        onStartCall={(target, type) => {
+          setProfileModalOpen(false);
+          initiateCall(target, type, conversationId);
+        }}
+      />
     </div>
   );
 }

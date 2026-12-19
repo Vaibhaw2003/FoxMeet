@@ -1,5 +1,5 @@
 import { Outlet, useLocation } from 'react-router-dom';
-import { CallProvider } from '@/hooks/useCall';
+import { CallProvider } from '@/context/CallContext';
 import Sidebar from './Sidebar';
 import TopBar from './TopBar';
 import MobileNav from './MobileNav';

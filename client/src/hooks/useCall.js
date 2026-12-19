@@ -1,14 +1,13 @@
-import { createContext, useCallback, useContext, useEffect, useRef } from 'react';
+import { useCallback, useContext, useEffect, useRef } from 'react';
 import toast from 'react-hot-toast';
 import { CALL_STATUS, SOCKET_EVENTS } from '@/config/constants';
+import { CallContext } from '@/context/CallContext';
 import { useAuthStore } from '@/store/useAuthStore';
 import { useCallStore } from '@/store/useCallStore';
 import { useSocket } from '@/hooks/useSocket';
 import { useMediaDevices } from '@/hooks/useMediaDevices';
 import { useWebRTC } from '@/hooks/useWebRTC';
 import { callService } from '@/services/callService';
-
-const CallContext = createContext(null);
 
 export function useCallManager() {
   const currentUser = useAuthStore((s) => s.user);
@@ -483,11 +482,6 @@ export function useCallManager() {
     toggleScreenShare,
     switchCamera,
   };
-}
-
-export function CallProvider({ children }) {
-  const callApi = useCallManager();
-  return <CallContext.Provider value={callApi}>{children}</CallContext.Provider>;
 }
 
 export function useCall() {
